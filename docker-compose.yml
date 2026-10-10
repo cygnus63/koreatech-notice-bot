@@ -1,0 +1,18 @@
+services:
+  koreatech-telegram-bot:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Seoul
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./postNum_ilban.txt:/koreatech-telegram-bot/postNum_ilban.txt
+      - ./postNum_scholar.txt:/koreatech-telegram-bot/postNum_scholar.txt
+      - ./postNum_barchelor.txt:/koreatech-telegram-bot/postNum_barchelor.txt
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
