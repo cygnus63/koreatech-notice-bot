@@ -4,9 +4,23 @@
 **/.env.*
 
 .git
+.gitignore
+.dockerignore
 .DS_Store
 **/.DS_Store
 __pycache__
 **/__pycache__
 *.pyc
 **/*.pyc
+
+.venv
+tests
+
+# 상태 파일은 이미지에 포함하지 않고 볼륨으로 관리
+data/
+postNum_*.txt
+**/postNum_*.txt
+
+Dockerfile
+docker-compose.yml
+*.md

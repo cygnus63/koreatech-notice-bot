@@ -6,11 +6,9 @@ services:
       - .env
     environment:
       TZ: Asia/Seoul
-      PYTHONUNBUFFERED: "1"
     volumes:
-      - ./postNum_ilban.txt:/koreatech-telegram-bot/postNum_ilban.txt
-      - ./postNum_scholar.txt:/koreatech-telegram-bot/postNum_scholar.txt
-      - ./postNum_barchelor.txt:/koreatech-telegram-bot/postNum_barchelor.txt
+      # 전송 이력(postNum_*.txt)을 호스트 ./data 디렉터리에 보존 (DATA_DIR=/app/data)
+      - ./data:/app/data
     logging:
       driver: json-file
       options:
